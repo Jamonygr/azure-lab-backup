@@ -70,7 +70,7 @@ output "resource_guard_name" {
 output "backup_lab_summary" {
   description = "Quick summary of the deployed backup lab."
   value       = <<-EOT
-    Azure Backup Lab
+    Azure Lab Backup
     Recovery vault: ${module.recovery_vault.vault_name}
     VM backup:      ${var.deploy_vm_backup && var.deploy_lab_vm ? "enabled" : "disabled"}
     Files backup:   ${var.deploy_file_share_backup ? "enabled" : "disabled"}

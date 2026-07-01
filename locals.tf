@@ -29,7 +29,7 @@ locals {
       Environment = var.environment
       Project     = var.project
       ManagedBy   = "Terraform"
-      Purpose     = "Azure Backup Lab"
+      Purpose     = "Azure Lab Backup"
       Owner       = var.owner
       CostCenter  = "Learning"
       Repository  = var.repository_url
@@ -53,4 +53,3 @@ locals {
     24
   )
 }
-

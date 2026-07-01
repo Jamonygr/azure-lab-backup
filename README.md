@@ -1,11 +1,11 @@
-# Azure Backup Lab
+# Azure Lab Backup
 
-[![Terraform](https://github.com/Jamonygr/azure-backup/actions/workflows/terraform.yml/badge.svg)](https://github.com/Jamonygr/azure-backup/actions/workflows/terraform.yml)
+[![Terraform](https://github.com/Jamonygr/azure-lab-backup/actions/workflows/terraform.yml/badge.svg)](https://github.com/Jamonygr/azure-lab-backup/actions/workflows/terraform.yml)
 [![Terraform](https://img.shields.io/badge/Terraform->=1.9.0-623CE4?logo=terraform)](https://terraform.io)
 [![AzureRM](https://img.shields.io/badge/AzureRM-~>4.0-0078D4?logo=microsoftazure)](https://registry.terraform.io/providers/hashicorp/azurerm/latest)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Azure Backup Lab is a focused, deployable sandbox for learning backup, recovery, monitoring, and ransomware-resilience patterns in Azure. It follows the same structure as the Azure Landing Zone Lab: root orchestration, reusable modules, environment profiles, feature toggles, validation scripts, and workshop-ready documentation.
+Azure Lab Backup is a focused, deployable sandbox for learning Azure Backup, recovery, monitoring, and ransomware-resilience patterns. It follows the same structure as the Azure Landing Zone Lab: root orchestration, reusable modules, environment profiles, feature toggles, validation scripts, and workshop-ready documentation.
 
 ## Overview
 

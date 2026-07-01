@@ -11,7 +11,7 @@ project         = "azbackup"
 environment     = "lab"
 location        = "West Europe"
 owner           = "Your-Name"
-repository_url  = "https://github.com/Jamonygr/azure-backup"
+repository_url  = "https://github.com/Jamonygr/azure-lab-backup"
 
 # -----------------------------------------------------------------------------
 # Master control panel

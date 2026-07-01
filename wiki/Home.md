@@ -1,6 +1,6 @@
-# Azure Backup Terraform Lab Wiki
+# Azure Lab Backup Wiki
 
-This wiki folder collects operational documentation for the Azure Backup Lab.
+This wiki folder collects operational documentation for Azure Lab Backup.
 
 ## Pages
 

@@ -35,7 +35,7 @@ variable "owner" {
 variable "repository_url" {
   description = "Repository URL tag value."
   type        = string
-  default     = "https://github.com/Jamonygr/azure-backup"
+  default     = "https://github.com/Jamonygr/azure-lab-backup"
 }
 
 variable "extra_tags" {

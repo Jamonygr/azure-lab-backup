@@ -83,7 +83,7 @@ function Invoke-AzCliJson {
     return $output | ConvertFrom-Json
 }
 
-Write-Host "Azure Backup Lab validation starting..."
+Write-Host "Azure Lab Backup validation starting..."
 
 $account = Invoke-AzCliJson -Arguments @("account", "show")
 Write-Check -Name "Azure CLI login" -Passed ($null -ne $account) -Detail $account.user.name
@@ -172,4 +172,4 @@ if ($ResourceGuardId) {
     Write-Check -Name "Resource Guard exists" -Passed ($null -ne $resourceGuard) -Detail $resourceGuard.name
 }
 
-Write-Host "Azure Backup Lab validation completed successfully."
+Write-Host "Azure Lab Backup validation completed successfully."
