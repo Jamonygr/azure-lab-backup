@@ -1,0 +1,18 @@
+# Terraform local state and providers
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local variable files may contain subscription IDs, owners, and secrets
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+
+# CLI and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

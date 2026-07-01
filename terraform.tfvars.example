@@ -1,0 +1,56 @@
+# =============================================================================
+# TERRAFORM.TFVARS.EXAMPLE
+# Copy this to terraform.tfvars and update values for your subscription.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# General configuration
+# -----------------------------------------------------------------------------
+subscription_id = "00000000-0000-0000-0000-000000000000"
+project         = "azbackup"
+environment     = "lab"
+location        = "West Europe"
+owner           = "Your-Name"
+repository_url  = "https://github.com/your-username/azure-backup-lab"
+
+# -----------------------------------------------------------------------------
+# Master control panel
+# Toggle features on/off to control cost and complexity.
+# -----------------------------------------------------------------------------
+deploy_lab_vm            = true
+deploy_vm_backup         = true
+deploy_file_share_backup = true
+deploy_monitoring        = true
+enable_backup_alerts     = true
+
+# Security posture
+enable_soft_delete           = true
+enable_immutability          = false
+enable_cross_region_restore  = false
+backup_storage_redundancy    = "LocallyRedundant"
+
+# Backup policy
+backup_timezone          = "UTC"
+backup_time              = "02:00"
+daily_retention_days     = 7
+weekly_retention_weeks   = 4
+monthly_retention_months = 3
+
+# Lab VM
+vm_size                      = "Standard_B2s"
+admin_username               = "azureadmin"
+admin_password               = null
+enable_vm_public_ip          = false
+allowed_rdp_source_cidrs     = []
+enable_vm_encryption_at_host = false
+
+# Azure Files
+file_share_name                     = "backup-lab-share"
+file_share_quota_gb                 = 10
+file_share_storage_replication_type = "LRS"
+
+# Monitoring
+log_retention_days = 30
+log_daily_quota_gb = 1
+alert_email        = null
+
