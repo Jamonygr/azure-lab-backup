@@ -11,7 +11,7 @@ project         = "azbackup"
 environment     = "lab"
 location        = "West Europe"
 owner           = "Your-Name"
-repository_url  = "https://github.com/your-username/azure-backup-lab"
+repository_url  = "https://github.com/Jamonygr/azure-backup"
 
 # -----------------------------------------------------------------------------
 # Master control panel
@@ -27,7 +27,10 @@ enable_backup_alerts     = true
 enable_soft_delete           = true
 enable_immutability          = false
 enable_cross_region_restore  = false
+enable_resource_guard        = false
 backup_storage_redundancy    = "LocallyRedundant"
+enable_vault_public_network_access = true
+resource_guard_critical_operation_exclusions = []
 
 # Backup policy
 backup_timezone          = "UTC"
@@ -53,4 +56,3 @@ file_share_storage_replication_type = "LRS"
 log_retention_days = 30
 log_daily_quota_gb = 1
 alert_email        = null
-

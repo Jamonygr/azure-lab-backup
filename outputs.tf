@@ -57,6 +57,16 @@ output "log_analytics_workspace_id" {
   value       = var.deploy_monitoring ? module.monitoring[0].log_analytics_workspace_id : null
 }
 
+output "resource_guard_id" {
+  description = "Resource Guard ID when multi-user authorization demo is enabled."
+  value       = var.enable_resource_guard ? azurerm_data_protection_resource_guard.this[0].id : null
+}
+
+output "resource_guard_name" {
+  description = "Resource Guard name when multi-user authorization demo is enabled."
+  value       = var.enable_resource_guard ? azurerm_data_protection_resource_guard.this[0].name : null
+}
+
 output "backup_lab_summary" {
   description = "Quick summary of the deployed backup lab."
   value       = <<-EOT
@@ -65,6 +75,6 @@ output "backup_lab_summary" {
     VM backup:      ${var.deploy_vm_backup && var.deploy_lab_vm ? "enabled" : "disabled"}
     Files backup:   ${var.deploy_file_share_backup ? "enabled" : "disabled"}
     Monitoring:     ${var.deploy_monitoring ? "enabled" : "disabled"}
+    Resource Guard: ${var.enable_resource_guard ? "enabled" : "disabled"}
   EOT
 }
-

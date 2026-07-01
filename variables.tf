@@ -35,7 +35,7 @@ variable "owner" {
 variable "repository_url" {
   description = "Repository URL tag value."
   type        = string
-  default     = "https://github.com/your-username/azure-backup-lab"
+  default     = "https://github.com/Jamonygr/azure-backup"
 }
 
 variable "extra_tags" {
@@ -78,7 +78,7 @@ variable "deploy_monitoring" {
 }
 
 variable "enable_backup_alerts" {
-  description = "Create a scheduled-query alert for failed backup jobs."
+  description = "Enable Azure Monitor backup alerts. When monitoring is deployed, also create a scheduled-query alert for failed backup jobs."
   type        = bool
   default     = true
 }
@@ -111,6 +111,18 @@ variable "enable_cross_region_restore" {
   }
 }
 
+variable "enable_resource_guard" {
+  description = "Create a Resource Guard and associate it with the Recovery Services Vault to demonstrate Azure Backup multi-user authorization. For production, place Resource Guard in a separate administrative boundary."
+  type        = bool
+  default     = false
+}
+
+variable "resource_guard_critical_operation_exclusions" {
+  description = "Critical operations to exclude from Resource Guard protection. Keep empty to protect all supported critical operations in the lab."
+  type        = list(string)
+  default     = []
+}
+
 # -----------------------------------------------------------------------------
 # Backup configuration
 # -----------------------------------------------------------------------------
@@ -124,6 +136,12 @@ variable "backup_storage_redundancy" {
     condition     = contains(["LocallyRedundant", "GeoRedundant", "ZoneRedundant"], var.backup_storage_redundancy)
     error_message = "backup_storage_redundancy must be LocallyRedundant, GeoRedundant, or ZoneRedundant."
   }
+}
+
+variable "enable_vault_public_network_access" {
+  description = "Allow public network access to the Recovery Services Vault control plane. Keep true for this portable lab unless private access patterns are added."
+  type        = bool
+  default     = true
 }
 
 variable "backup_timezone" {

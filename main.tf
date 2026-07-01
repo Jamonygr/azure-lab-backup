@@ -80,6 +80,15 @@ resource "azurerm_resource_group" "monitoring" {
   tags     = local.common_tags
 }
 
+resource "azurerm_resource_group" "resource_guard" {
+  count    = var.enable_resource_guard ? 1 : 0
+  name     = "rg-backup-guard-${local.environment}-${local.location_short}"
+  location = var.location
+  tags = merge(local.common_tags, {
+    Purpose = "Azure Backup Resource Guard"
+  })
+}
+
 # =============================================================================
 # RECOVERY SERVICES VAULT
 # =============================================================================
@@ -92,9 +101,38 @@ module "recovery_vault" {
   resource_group_name = azurerm_resource_group.backup.name
   tags                = local.common_tags
 
-  storage_mode_type            = var.backup_storage_redundancy
-  immutability                 = local.backup_vault_immutability
-  cross_region_restore_enabled = var.enable_cross_region_restore
+  storage_mode_type             = var.backup_storage_redundancy
+  immutability                  = local.backup_vault_immutability
+  cross_region_restore_enabled  = var.enable_cross_region_restore
+  public_network_access_enabled = var.enable_vault_public_network_access
+
+  alerts_for_all_job_failures_enabled            = var.enable_backup_alerts
+  alerts_for_critical_operation_failures_enabled = var.enable_backup_alerts
+}
+
+# =============================================================================
+# MULTI-USER AUTHORIZATION DEMO - RESOURCE GUARD
+# =============================================================================
+
+resource "azurerm_data_protection_resource_guard" "this" {
+  count = var.enable_resource_guard ? 1 : 0
+
+  name                = "dprg-${local.project}-${local.environment}-${local.location_short}"
+  location            = var.location
+  resource_group_name = azurerm_resource_group.resource_guard[0].name
+
+  vault_critical_operation_exclusion_list = var.resource_guard_critical_operation_exclusions
+
+  tags = merge(local.common_tags, {
+    Purpose = "Azure Backup Multi-user Authorization"
+  })
+}
+
+resource "azurerm_recovery_services_vault_resource_guard_association" "this" {
+  count = var.enable_resource_guard ? 1 : 0
+
+  vault_id          = module.recovery_vault.vault_id
+  resource_guard_id = azurerm_data_protection_resource_guard.this[0].id
 }
 
 # =============================================================================

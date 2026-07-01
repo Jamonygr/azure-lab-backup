@@ -44,6 +44,24 @@ variable "cross_region_restore_enabled" {
   type        = bool
 }
 
+variable "public_network_access_enabled" {
+  description = "Allow public network access to the Recovery Services Vault control plane. Keep true for a portable lab unless private access is added."
+  type        = bool
+  default     = true
+}
+
+variable "alerts_for_all_job_failures_enabled" {
+  description = "Enable built-in Azure Monitor alerts for backup job failures."
+  type        = bool
+  default     = true
+}
+
+variable "alerts_for_critical_operation_failures_enabled" {
+  description = "Enable built-in Azure Monitor alerts for critical operation failures."
+  type        = bool
+  default     = true
+}
+
 variable "tags" {
   description = "Resource tags."
   type        = map(string)

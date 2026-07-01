@@ -25,6 +25,9 @@ param(
     [string]$WorkspaceName,
 
     [Parameter(Mandatory = $false)]
+    [string]$ResourceGuardId,
+
+    [Parameter(Mandatory = $false)]
     [switch]$SkipMonitoring
 )
 
@@ -159,6 +162,14 @@ if (-not $SkipMonitoring) {
         )
         Write-Check -Name "Log Analytics workspace exists" -Passed ($null -ne $workspace) -Detail $workspace.name
     }
+}
+
+if ($ResourceGuardId) {
+    $resourceGuard = Invoke-AzCliJson -Arguments @(
+        "resource", "show",
+        "--ids", $ResourceGuardId
+    )
+    Write-Check -Name "Resource Guard exists" -Passed ($null -ne $resourceGuard) -Detail $resourceGuard.name
 }
 
 Write-Host "Azure Backup Lab validation completed successfully."

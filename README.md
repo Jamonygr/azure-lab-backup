@@ -1,10 +1,11 @@
-# Azure Backup Terraform Lab
+# Azure Backup Lab
 
+[![Terraform](https://github.com/Jamonygr/azure-backup/actions/workflows/terraform.yml/badge.svg)](https://github.com/Jamonygr/azure-backup/actions/workflows/terraform.yml)
 [![Terraform](https://img.shields.io/badge/Terraform->=1.9.0-623CE4?logo=terraform)](https://terraform.io)
 [![AzureRM](https://img.shields.io/badge/AzureRM-~>4.0-0078D4?logo=microsoftazure)](https://registry.terraform.io/providers/hashicorp/azurerm/latest)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Azure Backup Terraform Lab is a focused, deployable sandbox for learning backup and recovery patterns in Azure. It follows the same structure as the Azure Landing Zone Lab: root orchestration, reusable modules, environment profiles, feature toggles, and validation scripts.
+Azure Backup Lab is a focused, deployable sandbox for learning backup, recovery, monitoring, and ransomware-resilience patterns in Azure. It follows the same structure as the Azure Landing Zone Lab: root orchestration, reusable modules, environment profiles, feature toggles, validation scripts, and workshop-ready documentation.
 
 ## Overview
 
@@ -14,9 +15,21 @@ This V1 lab focuses on practical, cost-aware backup operations:
 - Azure VM backup using a small Windows VM workload and daily/weekly/monthly retention.
 - Azure Files backup using a protected file share and file-share backup policy.
 - Backup monitoring with Log Analytics diagnostics, Action Group, and failed-job alert hook.
+- Optional Resource Guard association for a teachable multi-user authorization demo.
 - Restore-drill documentation and validation script for hands-on checks.
 
 Additional operational documentation is tracked in the [wiki folder](wiki/Home.md).
+
+## Documentation Map
+
+| Guide | Use it for |
+|-------|------------|
+| [Architecture](docs/architecture.md) | Resource topology, profile design, and major decisions |
+| [Restore drill](docs/restore-drill.md) | Hands-on VM, Azure Files, and monitoring recovery evidence |
+| [Security and ransomware resilience](docs/security-ransomware-resilience.md) | Soft delete, immutability, Cross Region Restore, and Resource Guard |
+| [Monitoring and KQL](docs/monitoring-kql.md) | Log Analytics queries and alerting story |
+| [Facilitator guide](docs/facilitator-guide.md) | 90-minute community or internal workshop flow |
+| [Quality checklist](docs/checklist.md) | Pre-demo and pre-publish validation |
 
 ## Architecture
 
@@ -48,9 +61,11 @@ Set these values in `terraform.tfvars` or one of the files in `environments/`.
 | `deploy_vm_backup` | VM backup policy and protected VM item | `true` |
 | `deploy_file_share_backup` | Storage account, file share, and protected Azure Files item | `true` |
 | `deploy_monitoring` | Log Analytics, diagnostics, and alert hooks | `true` |
-| `enable_soft_delete` | Documents the secure-by-default soft-delete posture; keep `true` | `true` |
+| `enable_soft_delete` | Keeps backup soft delete mandatory for the lab | `true` |
 | `enable_immutability` | Vault immutability in `Unlocked` mode | `false` |
 | `enable_cross_region_restore` | Cross Region Restore for GRS vaults | `false` |
+| `enable_resource_guard` | Resource Guard association for Azure Backup multi-user authorization | `false` |
+| `enable_backup_alerts` | Built-in Azure Monitor alerts and optional scheduled-query alert | `true` |
 
 ## Deployment Profiles
 
@@ -58,7 +73,7 @@ Set these values in `terraform.tfvars` or one of the files in `environments/`.
 |---------|------|----------|---------|
 | Cheap lab | `environments/cheap-lab.tfvars` | First deployment and quick review | One small VM, VM backup, no monitoring, no file share backup |
 | Lab | `environments/lab.tfvars` | Full V1 learning path | VM backup, Azure Files backup, monitoring, practical retention |
-| Security | `environments/security.tfvars` | Ransomware-resilience discussion | GRS vault, Cross Region Restore, soft delete, unlocked immutability, longer retention |
+| Security | `environments/security.tfvars` | Ransomware-resilience discussion | GRS vault, Cross Region Restore, soft delete, unlocked immutability, Resource Guard, longer retention |
 
 Start with `cheap-lab` when validating the Terraform shape. Use `lab` when you want the complete VM + Azure Files scenario.
 
@@ -89,6 +104,7 @@ terraform apply -var-file="environments/lab.tfvars"
 | Retention review | Compare daily, weekly, and monthly recovery-point rules | Backup policies |
 | Soft-delete posture | Learn how accidental deletion is recoverable | Vault properties and backup item lifecycle |
 | Immutability posture | Demonstrate ransomware-resilience settings safely | Security profile, `enable_immutability = true` |
+| Multi-user authorization | Demonstrate Resource Guard mechanics | Security profile, `enable_resource_guard = true` |
 | Failed-job alerting | Route backup telemetry into Log Analytics | Diagnostic settings, scheduled query alert |
 | Restore drill | Practice restore validation without changing the Terraform design | `docs/restore-drill.md` |
 
@@ -100,6 +116,7 @@ terraform apply -var-file="environments/lab.tfvars"
 - The cheap profile disables file-share backup and monitoring.
 - The lab VM defaults to burstable sizes and no public IP.
 - Log Analytics has a daily quota to limit ingestion.
+- Resource Guard is disabled except in the security profile so the main lab remains easy to destroy.
 
 ## Validation
 
@@ -111,6 +128,7 @@ terraform init -backend=false
 terraform validate
 terraform plan -var-file="environments/cheap-lab.tfvars"
 terraform plan -var-file="environments/lab.tfvars"
+terraform plan -var-file="environments/security.tfvars"
 ```
 
 Teardown:
@@ -131,7 +149,8 @@ Live validation after deployment:
   -StorageAccountName "<storage-account-output>" `
   -FileShareName "backup-lab-share" `
   -MonitoringResourceGroupName "rg-backup-monitoring-lab-weu" `
-  -WorkspaceName "law-backup-lab-weu"
+  -WorkspaceName "law-backup-lab-weu" `
+  -ResourceGuardId "<resource-guard-id-if-enabled>"
 ```
 
 ## Module Map

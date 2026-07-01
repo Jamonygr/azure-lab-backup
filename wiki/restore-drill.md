@@ -31,6 +31,16 @@ Use this guide after a successful `terraform apply` to prove that the backup des
 3. Review the scheduled query alert created by Terraform.
 4. Confirm the Action Group has the expected email receiver when `alert_email` is set.
 
+## Security Control Drill
+
+Use this section with `environments/security.tfvars`.
+
+1. Open the Recovery Services Vault properties and confirm backup storage redundancy is geo-redundant.
+2. Confirm Cross Region Restore is enabled.
+3. Confirm immutability is enabled in unlocked mode.
+4. Review the associated Resource Guard and identify which critical operations require authorization.
+5. Discuss where the Resource Guard would live in a production separation-of-duties design.
+
 ## Evidence To Capture
 
 | Evidence | Where to find it |
@@ -42,4 +52,6 @@ Use this guide after a successful `terraform apply` to prove that the backup des
 | Backup job status | Vault > Backup jobs |
 | Diagnostic setting | Vault > Diagnostic settings |
 | Alert rule | Azure Monitor > Alerts > Alert rules |
-
+| Cross Region Restore setting | Vault > Properties > Backup Configuration |
+| Immutability setting | Vault > Properties > Security Settings |
+| Resource Guard association | Vault > Properties > Multi-user authorization |

@@ -16,6 +16,7 @@ enable_backup_alerts     = true
 enable_soft_delete          = true
 enable_immutability         = false
 enable_cross_region_restore = false
+enable_resource_guard       = false
 backup_storage_redundancy   = "LocallyRedundant"
 
 backup_timezone          = "UTC"
@@ -31,4 +32,3 @@ file_share_storage_replication_type = "LRS"
 
 log_retention_days = 30
 log_daily_quota_gb = 1
-
